@@ -39,7 +39,6 @@
       position: relative;
     }
 
-    /* Шинэ жилийн гэрлэн хэлхээ */
     .garland {
       position: fixed;
       top: 0;
@@ -83,7 +82,6 @@
       100% { opacity: 1; transform: scale(1.12); }
     }
 
-    /* Цас орох эффект */
     #snow-layer {
       position: fixed;
       inset: 0;
@@ -107,7 +105,6 @@
       100% { transform: translateY(105vh) translateX(-18px) rotate(360deg); opacity: 0.3; }
     }
 
-    /* Толгой хэсэг */
     header {
       position: relative;
       z-index: 20;
@@ -165,6 +162,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      text-decoration: none;
     }
 
     .btn:hover {
@@ -195,7 +193,6 @@
       font-weight: 700;
     }
 
-    /* Арын хөгжмийн самбар */
     .music-bar {
       max-width: 1240px;
       margin: 14px auto 0;
@@ -229,7 +226,6 @@
       cursor: pointer;
     }
 
-    /* Үндсэн хэсэг */
     main {
       position: relative;
       z-index: 20;
@@ -425,7 +421,6 @@
       margin-top: 6px;
     }
 
-    /* Модал цонхнууд */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -579,7 +574,6 @@
   </style>
 </head>
 <body>
-  <!-- Шинэ жилийн гэрлэн чимэглэл -->
   <div class="garland" aria-hidden="true">
     <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
     <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
@@ -587,7 +581,6 @@
     <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
   </div>
 
-  <!-- Цасны эффект -->
   <div id="snow-layer" aria-hidden="true"></div>
 
   <header>
@@ -637,7 +630,6 @@
     <section class="grid" id="properties-grid"></section>
   </main>
 
-  <!-- Нэвтрэх модал -->
   <div class="modal-backdrop" id="login-modal">
     <div class="modal">
       <div class="modal-header">
@@ -660,7 +652,6 @@
     </div>
   </div>
 
-  <!-- Сагсны модал -->
   <div class="modal-backdrop" id="cart-modal">
     <div class="modal">
       <div class="modal-header">
@@ -687,7 +678,6 @@
     </div>
   </div>
 
-  <!-- Админ самбар модал -->
   <div class="modal-backdrop" id="admin-modal">
     <div class="modal">
       <div class="modal-header">
@@ -727,12 +717,6 @@
   <div id="yt-player-wrap"></div>
 
   <script>
-    // Хэрэглэгчийн явуулсан 18 зураг яг дарааллаар нь
-    const MORON_IMAGES = [
-      "https://image.thum.io/get/width/1200/crop/800/https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Windows_Settings_app_icon.png/240px-Windows_Settings_app_icon.png",
-    ];
-
-    // Яг бодит байдлаар өгөгдсөн зургуудын хувьсагчид (GitHub дээр өөрийн зургийн линк эсвэл data URL тавихад бэлэн бүтэц)
     const PROPERTIES = [
       {
         id: "moron-center",
@@ -742,12 +726,12 @@
         details: "Худалдаа, үйлчилгээ, оффисын зориулалттай барилга & №101 талбай • Утас: 94429989",
         description: "Мөрөн хотын төвд байрлалтай шилэн фасадтай, дотор заал болон олон давхрын ашиглалтын боломжтой үл хөдлөх хөрөнгө.",
         images: [
-          "https://placehold.co/1000x700/0b251d/f5d076?text=Moron+Tuv+Zurag+1+(Zaal+%23101)",
-          "https://placehold.co/1000x700/0b251d/f5d076?text=Moron+Tuv+Zurag+2+(Tsagaan+Shal)",
-          "https://placehold.co/1000x700/0b251d/f5d076?text=Moron+Tuv+Zurag+3+(Gadna+Fasad)",
-          "https://placehold.co/1000x700/0b251d/f5d076?text=Moron+Tuv+Zurag+4+(Gudamjnii+Haragdal)",
-          "https://placehold.co/1000x700/0b251d/f5d076?text=Moron+Tuv+Zurag+5+(Dotorh+Shat)",
-          "https://placehold.co/1000x700/0b251d/f5d076?text=Moron+Tuv+Zurag+6+(Tom+Tsonhtoi+Oroo)"
+          "att.kUuPleA_72-MW_ubAVjILQOLBAzyN8GXtnSFhtPRIvU.jpeg",
+          "att.cbtQLpwak-8ILXMhfoLeMmPWOL7Y0KDcvX16Uv9GhNU.jpeg",
+          "att.EfoBnuwJSfWLDv-c5VmwiXsiS1iPSPtNCvFCG5gWnb4.jpeg",
+          "att.MKwnxmz8FpHeyNFxsH2ZUAoViqoH6HeM_WbhpEevgHM.jpeg",
+          "att.Y0RPmV3eLr5e0mtGMKEXZP_84GcvLcBghgm_xNWeCIg.jpeg",
+          "att.AB9QqW-w7nygt0HtY1UO5Rj9ArCFgBpVIfEjdo6aDL4.jpeg"
         ]
       },
       {
@@ -758,12 +742,12 @@
         details: "Орчин үеийн дотоод засал, спот гэрэлтүүлэг, паркетэн шал • Утас: 94429989",
         description: "Тансаг зэрэглэлийн шийдэлтэй, гэрэлтүүлэг сайтай цэлгэр өрөөнүүд болон орчин үеийн угаалгын өрөө бүхий орон сууц.",
         images: [
-          "https://placehold.co/1000x700/142b23/ffe8a3?text=Mandal+Luxury+Zurag+1+(Oroo)",
-          "https://placehold.co/1000x700/142b23/ffe8a3?text=Mandal+Luxury+Zurag+2+(Panel+Hana)",
-          "https://placehold.co/1000x700/142b23/ffe8a3?text=Mandal+Luxury+Zurag+3+(Ugaalgiin+Oroo)",
-          "https://placehold.co/1000x700/142b23/ffe8a3?text=Mandal+Luxury+Zurag+4+(Zocnii+Hesege)",
-          "https://placehold.co/1000x700/142b23/ffe8a3?text=Mandal+Luxury+Zurag+5+(Interior+1)",
-          "https://placehold.co/1000x700/142b23/ffe8a3?text=Mandal+Luxury+Zurag+6+(Interior+2)"
+          "att.8dEGIKz9LN9o1FHslE5nFzIeX13Z5h07VbDTSiqowBg.jpeg",
+          "att.7sTL5ORmsNWlfFUSrph8WYbHWFrrEa6BkaiqVAR4K5s.jpeg",
+          "att.6wcQkmwHc-abYDVz1RO9-hzJgXIfF_A9SDDX-cFDp_U.jpeg",
+          "att.s4rlKI7-tuCPsHuuxnvn2oZqY6DnC_-FuQYYoCGXL7M.jpeg",
+          "att.EPYUSJSVSn_jbZMYx5dO_e7M4r9w-0w5vQ8q2t1zN8c.jpeg",
+          "att.H_eKbhgg0X1vlJf7C5w8q2m9p4r7t1y6u3i0o9p8a7s.jpeg"
         ]
       },
       {
@@ -774,12 +758,12 @@
         details: "Тохилог зочны өрөө, гал тогоо, унтлагын өрөө, үүдний хэсэг • Утас: 94429989",
         description: "Чойбалсан хотын 70-р байранд байрлалтай, дулаахан, тавилгатай тохилог орон сууц.",
         images: [
-          "https://placehold.co/1000x700/2a1218/ffd166?text=Dornod+70+Zurag+1+(Gal+Togoo)",
-          "https://placehold.co/1000x700/2a1218/ffd166?text=Dornod+70+Zurag+2+(Zocnii+Oroo)",
-          "https://placehold.co/1000x700/2a1218/ffd166?text=Dornod+70+Zurag+3+(Untlagiin+Oroo)",
-          "https://placehold.co/1000x700/2a1218/ffd166?text=Dornod+70+Zurag+4+(TV+Hana)",
-          "https://placehold.co/1000x700/2a1218/ffd166?text=Dornod+70+Zurag+5+(Uudnii+Hongil)",
-          "https://placehold.co/1000x700/2a1218/ffd166?text=Dornod+70+Zurag+6+(Untlagiin+Hesege)"
+          "att.UdZvdvIASLAso3epSDw2cyXY-CQwld5-lAlmkLli2PQ.jpg",
+          "att.18zMoCwvqC0wXC9gws6h34sP0jyVIs5ruvh0P8la7sY.jpeg",
+          "att.829rQG3ozkitYZguYCqYA9U9BLhNY1p_aqMN1_wUVa0.jpeg",
+          "att.OGF8KNWeFF4-jYmpkw9-t0T0QiQakaKiR5yJD2IHUUg.jpg",
+          "att.bjrVC0GmMGG8iza4m-m53XMrRKxSeHF2uNEIEm6E5ls.jpeg",
+          "att.dbE7gq77xu2nnLshVgCwqrR1mKFVHacy0iMwo8JHg80.jpeg"
         ]
       }
     ];
@@ -878,7 +862,6 @@
       setSlide(pIdx, slideIndices[pIdx] + delta);
     }
 
-    // Бүх 3 картын зургийг 3.5 секунд тутамд автоматаар солих
     setInterval(() => {
       PROPERTIES.forEach((_, idx) => {
         stepSlide(idx, 1);
@@ -1028,7 +1011,6 @@
       });
     }
 
-    // Админ самбар
     function openAdminModal() {
       openModal("admin-modal");
       syncAdminView();
@@ -1081,7 +1063,6 @@
       `).join("");
     }
 
-    // YouTube арын дуу (https://youtu.be/2X_XIrOpGCc)
     let ytPlayer = null;
     let isPlaying = false;
 
