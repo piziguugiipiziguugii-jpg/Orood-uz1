@@ -6,9 +6,8 @@
   <title>Шинэ Жилийн Тансаг Үл Хөдлөх Хөрөнгө</title>
   <style>
     :root {
-      --bg-dark: #061310;
-      --bg-card: rgba(11, 29, 24, 0.9);
-      --bg-card-hover: rgba(16, 45, 37, 0.96);
+      --bg-card: rgba(11, 29, 24, 0.92);
+      --bg-card-hover: rgba(16, 45, 37, 0.98);
       --gold: #f5d076;
       --gold-bright: #ffe8a3;
       --gold-deep: #c99a32;
@@ -20,11 +19,7 @@
       --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Segoe UI", Roboto, Arial, sans-serif;
@@ -44,13 +39,13 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 34px;
+      height: 30px;
       z-index: 40;
       pointer-events: none;
       display: flex;
       justify-content: space-around;
       align-items: flex-start;
-      padding: 0 10px;
+      padding: 0 8px;
       background: linear-gradient(180deg, rgba(0,0,0,0.45), transparent);
     }
 
@@ -65,17 +60,17 @@
     }
 
     .bulb {
-      width: 11px;
-      height: 16px;
+      width: 10px;
+      height: 14px;
       border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
       margin-top: 4px;
       animation: twinkle 1.8s infinite alternate ease-in-out;
     }
 
-    .bulb:nth-child(4n+1) { background: #ff4d6d; box-shadow: 0 0 12px #ff4d6d; animation-delay: 0s; }
-    .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 12px #ffd166; animation-delay: 0.4s; }
-    .bulb:nth-child(4n+3) { background: #4ade80; box-shadow: 0 0 12px #4ade80; animation-delay: 0.8s; }
-    .bulb:nth-child(4n)   { background: #60a5fa; box-shadow: 0 0 12px #60a5fa; animation-delay: 1.2s; }
+    .bulb:nth-child(4n+1) { background: #ff4d6d; box-shadow: 0 0 10px #ff4d6d; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 10px #ffd166; animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: #4ade80; box-shadow: 0 0 10px #4ade80; animation-delay: 0.8s; }
+    .bulb:nth-child(4n)   { background: #60a5fa; box-shadow: 0 0 10px #60a5fa; animation-delay: 1.2s; }
 
     @keyframes twinkle {
       0% { opacity: 0.45; transform: scale(0.92); }
@@ -109,11 +104,9 @@
       position: relative;
       z-index: 20;
       backdrop-filter: blur(14px);
-      background: rgba(6, 20, 16, 0.82);
+      background: rgba(6, 20, 16, 0.88);
       border-bottom: 1px solid var(--border);
-      padding: 28px 20px 18px;
-      position: sticky;
-      top: 0;
+      padding: 34px 16px 16px;
     }
 
     .header-inner {
@@ -123,37 +116,39 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .brand h1 {
-      font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+      font-size: clamp(1.25rem, 2.5vw, 2rem);
       background: linear-gradient(90deg, var(--gold-bright), var(--gold), #ff8fa3, var(--gold-bright));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       font-weight: 800;
+      line-height: 1.25;
     }
 
     .brand p {
       color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 4px;
+      font-size: 0.9rem;
+      margin-top: 6px;
+      line-height: 1.4;
     }
 
     .nav-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .btn {
       border: 1px solid var(--border);
-      background: rgba(20, 83, 63, 0.45);
+      background: rgba(20, 83, 63, 0.5);
       color: var(--text);
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 12px;
       cursor: pointer;
       font-weight: 600;
@@ -196,7 +191,7 @@
     .music-bar {
       max-width: 1240px;
       margin: 14px auto 0;
-      padding: 10px 16px;
+      padding: 10px 14px;
       border-radius: 14px;
       background: linear-gradient(90deg, rgba(158, 31, 51, 0.25), rgba(20, 83, 63, 0.35), rgba(245, 208, 118, 0.2));
       border: 1px solid var(--border);
@@ -204,40 +199,39 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .music-info {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      font-size: 0.9rem;
+      gap: 8px;
+      font-size: 0.88rem;
       color: var(--gold-bright);
     }
 
     .music-controls {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    input[type="range"] {
-      accent-color: var(--gold);
-      cursor: pointer;
-    }
+    input[type="range"] { accent-color: var(--gold); cursor: pointer; }
 
     main {
       position: relative;
       z-index: 20;
       max-width: 1240px;
-      margin: 28px auto 70px;
-      padding: 0 20px;
+      margin: 24px auto 70px;
+      padding: 0 16px;
     }
 
     .hero-banner {
-      border-radius: 24px;
-      padding: 28px;
-      margin-bottom: 28px;
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 24px;
       background:
         linear-gradient(125deg, rgba(158, 31, 51, 0.32), rgba(10, 35, 27, 0.88) 45%, rgba(201, 154, 50, 0.25));
       border: 1px solid var(--border);
@@ -246,11 +240,11 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
     .hero-banner h2 {
-      font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+      font-size: clamp(1.15rem, 2.1vw, 1.65rem);
       color: var(--gold-bright);
       margin-bottom: 6px;
     }
@@ -259,12 +253,13 @@
       color: var(--muted);
       max-width: 720px;
       line-height: 1.55;
+      font-size: 0.93rem;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 26px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
     }
 
     .property-card {
@@ -280,7 +275,7 @@
     }
 
     .property-card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-5px);
       border-color: var(--gold-bright);
       background: var(--bg-card-hover);
     }
@@ -288,8 +283,8 @@
     .property-card::after {
       content: "🎄 ШИНЭ ЖИЛ";
       position: absolute;
-      top: 14px;
-      left: 14px;
+      top: 12px;
+      left: 12px;
       z-index: 5;
       background: linear-gradient(135deg, #d90429, #8d0801);
       color: #fff8dc;
@@ -303,7 +298,7 @@
 
     .slideshow {
       position: relative;
-      height: 260px;
+      height: 265px;
       background: #040b09;
       overflow: hidden;
     }
@@ -313,15 +308,13 @@
       height: 100%;
       object-fit: cover;
       display: none;
-      animation: fadeSlide 0.6s ease;
+      animation: fadeSlide 0.55s ease;
     }
 
-    .slideshow img.active {
-      display: block;
-    }
+    .slideshow img.active { display: block; }
 
     @keyframes fadeSlide {
-      from { opacity: 0.35; transform: scale(1.03); }
+      from { opacity: 0.35; transform: scale(1.02); }
       to { opacity: 1; transform: scale(1); }
     }
 
@@ -329,7 +322,7 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      background: rgba(6, 19, 16, 0.7);
+      background: rgba(6, 19, 16, 0.72);
       color: var(--gold-bright);
       border: 1px solid var(--border);
       width: 36px;
@@ -349,18 +342,18 @@
       position: absolute;
       bottom: 10px;
       right: 12px;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.75);
       color: var(--gold-bright);
       padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.76rem;
-      border: 1px solid rgba(245, 208, 118, 0.3);
+      border: 1px solid rgba(245, 208, 118, 0.35);
       z-index: 4;
     }
 
     .thumbs {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
       gap: 6px;
       padding: 10px 14px 0;
     }
@@ -374,6 +367,7 @@
       opacity: 0.55;
       border: 2px solid transparent;
       transition: all 0.2s ease;
+      background: #071712;
     }
 
     .thumbs img.active,
@@ -387,39 +381,14 @@
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 12px;
-    }
-
-    .card-title {
-      font-size: 1.22rem;
-      color: var(--gold-bright);
-      font-weight: 700;
-    }
-
-    .price {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #ffd166;
-    }
-
-    .meta {
-      font-size: 0.88rem;
-      color: #e6d8b5;
-    }
-
-    .desc {
-      font-size: 0.92rem;
-      color: var(--muted);
-      line-height: 1.55;
-      flex: 1;
-    }
-
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: 6px;
     }
+
+    .card-title { font-size: 1.2rem; color: var(--gold-bright); font-weight: 700; }
+    .price { font-size: 1.12rem; font-weight: 800; color: #ffd166; }
+    .meta { font-size: 0.88rem; color: #e6d8b5; line-height: 1.4; }
+    .desc { font-size: 0.92rem; color: var(--muted); line-height: 1.55; flex: 1; }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
 
     .modal-backdrop {
       position: fixed;
@@ -433,9 +402,7 @@
       padding: 16px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
@@ -458,10 +425,7 @@
       padding-bottom: 12px;
     }
 
-    .modal-header h3 {
-      color: var(--gold-bright);
-      font-size: 1.2rem;
-    }
+    .modal-header h3 { color: var(--gold-bright); font-size: 1.2rem; }
 
     .close-btn {
       background: transparent;
@@ -472,17 +436,8 @@
       cursor: pointer;
     }
 
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
     .form-group input {
       width: 100%;
       padding: 10px 12px;
@@ -513,23 +468,9 @@
       display: none;
     }
 
-    .confirm-box.active {
-      display: block;
-    }
-
-    .confirm-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
+    .confirm-box.active { display: block; }
+    .confirm-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
 
     .admin-record {
       border: 1px solid var(--border);
@@ -557,10 +498,7 @@
       pointer-events: none;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     #yt-player-wrap {
       position: fixed;
@@ -587,7 +525,7 @@
     <div class="header-inner">
       <div class="brand">
         <h1>🎄 ШИНЭ ЖИЛИЙН ТАНСАГ ҮЛ ХӨДЛӨХ ХӨРӨНГӨ ✨</h1>
-        <p>Мөрөн төв • Mandal Luxury Residence • Дорнод Чойбалсан — 70-р байр • Утас: 94429989</p>
+        <p>Лекшире хотхон • Мөрөн төв • Дорнод аймгийн байр • Утас: 94429989</p>
       </div>
       <div class="nav-actions">
         <button class="btn btn-gold" onclick="openCartModal()">
@@ -600,7 +538,7 @@
 
     <div class="music-bar">
       <div class="music-info">
-        <span>🎶 Шинэ жилийн арын ая (YouTube: 2X_XIrOpGCc)</span>
+        <span>🎶 Арын ая (YouTube: 2X_XIrOpGCc)</span>
         <span id="music-status" style="color:#ffd166;">• Бэлэн</span>
       </div>
       <div class="music-controls">
@@ -617,7 +555,7 @@
       <div>
         <h2>❄️ Баярын онцгой санал — Шинэ оныг шинэ хөрөнгөтэй угтаарай!</h2>
         <p>
-          Зураг бүр автоматаар солигдоно (мөн сумаар эсвэл доорх жижиг зургаар гүйлгэж болно).
+          Зураг бүр 3.5 секунд тутамд автоматаар солигдоно (мөн сумаар эсвэл доорх жижиг зургаар гүйлгэж болно).
           Дурын зарыг <strong>«Сонирхож байна»</strong> эсвэл <strong>«Худалдаж авах»</strong> товчоор сагсанд нэмж баталгаажуулаарай.
         </p>
       </div>
@@ -719,51 +657,50 @@
   <script>
     const PROPERTIES = [
       {
+        id: "luxury-khotkhon",
+        title: "ЛЕКШИРЕ ХОТХОН",
+        priceText: "5.2 сая ₮ / м²",
+        location: "Лекшире хотхон",
+        details: "Орчин үеийн дотоод засал, цэлгэр өрөө, тохилог орчин • Утас: 94429989",
+        description: "Лекшире хотхонд байрлах орчин үеийн дотоод засалтай, гэрэлтүүлэг сайтай тохилог орон сууц.",
+        images: [
+          "att.18zMoCwvqC0wXC9gws6h34sP0jyVIs5ruvh0P8la7sY.jpeg",
+          "att.6wcQkmwHc-abYDVz1RO9-hzJgXIfF_A9SDDX-cFDp_U.jpeg",
+          "att.7sTL5ORmsNWlfFUSrph8WYbHWFrrEa6BkaiqVAR4K5s.jpeg",
+          "att.8dEGIKz9LN9o1FHslE5nFzIeX13Z5h07VbDTSiqowBg.jpeg",
+          "att.EPYUSJSVSn_jbZMYxejxLGkoTsk3VaYUwKdokEK-K3A.jpeg",
+          "att.s4rlKI7-tuCPsHuuxnvn2oZqY6DnC_-FuQYYoCGXL7M.jpeg"
+        ]
+      },
+      {
         id: "moron-center",
         title: "МӨРӨН ТӨВ",
         priceText: "5.5 тэрбум ₮",
         location: "Хөвсгөл аймаг, Мөрөн хотын төв",
-        details: "Худалдаа, үйлчилгээ, оффисын зориулалттай барилга & №101 талбай • Утас: 94429989",
-        description: "Мөрөн хотын төвд байрлалтай шилэн фасадтай, дотор заал болон олон давхрын ашиглалтын боломжтой үл хөдлөх хөрөнгө.",
+        details: "Худалдаа, үйлчилгээ, оффисын зориулалттай барилга & талбай • Утас: 94429989",
+        description: "Мөрөн хотын төвд байрлалтай, үйлчилгээ болон бизнесийн өргөн боломжтой үл хөдлөх хөрөнгө.",
         images: [
-          "att.kUuPleA_72-MW_ubAVjILQOLBAzyN8GXtnSFhtPRIvU.jpeg",
-          "att.cbtQLpwak-8ILXMhfoLeMmPWOL7Y0KDcvX16Uv9GhNU.jpeg",
           "att.EfoBnuwJSfWLDv-c5VmwiXsiS1iPSPtNCvFCG5gWnb4.jpeg",
-          "att.MKwnxmz8FpHeyNFxsH2ZUAoViqoH6HeM_WbhpEevgHM.jpeg",
+          "att.H_eKbhgg0X1vlJf7C5DMf8cxlIHL0J4UwY-tFtl5i4M.jpeg",
+          "att.JVZyOpDe3JPcqNtS7doSmoYV9OXaiCW7eAgrq6UnR_I.jpeg",
           "att.Y0RPmV3eLr5e0mtGMKEXZP_84GcvLcBghgm_xNWeCIg.jpeg",
-          "att.AB9QqW-w7nygt0HtY1UO5Rj9ArCFgBpVIfEjdo6aDL4.jpeg"
+          "att.cbtQLpwak-8ILXMhfoLeMmPWOL7Y0KDcvX16Uv9GhNU.jpeg",
+          "att.xeGsub79gFaNAILXoQyqCZtE_HaY8oqJyNSTZPVTcyw.jpeg"
         ]
       },
       {
-        id: "mandal-luxury",
-        title: "MANDAL LUXURY RESIDENCE",
-        priceText: "5.2 сая ₮ / м²",
-        location: "Тансаг зэрэглэлийн орон сууц",
-        details: "Орчин үеийн дотоод засал, спот гэрэлтүүлэг, паркетэн шал • Утас: 94429989",
-        description: "Тансаг зэрэглэлийн шийдэлтэй, гэрэлтүүлэг сайтай цэлгэр өрөөнүүд болон орчин үеийн угаалгын өрөө бүхий орон сууц.",
-        images: [
-          "att.8dEGIKz9LN9o1FHslE5nFzIeX13Z5h07VbDTSiqowBg.jpeg",
-          "att.7sTL5ORmsNWlfFUSrph8WYbHWFrrEa6BkaiqVAR4K5s.jpeg",
-          "att.6wcQkmwHc-abYDVz1RO9-hzJgXIfF_A9SDDX-cFDp_U.jpeg",
-          "att.s4rlKI7-tuCPsHuuxnvn2oZqY6DnC_-FuQYYoCGXL7M.jpeg",
-          "att.EPYUSJSVSn_jbZMYx5dO_e7M4r9w-0w5vQ8q2t1zN8c.jpeg",
-          "att.H_eKbhgg0X1vlJf7C5w8q2m9p4r7t1y6u3i0o9p8a7s.jpeg"
-        ]
-      },
-      {
-        id: "dornod-choibalsan",
-        title: "ДОРНОД ЧОЙБАЛСАН — 70-Р БАЙР",
+        id: "dornod-apartment",
+        title: "ДОРНОД АЙМГИЙН БАЙР",
         priceText: "218 сая ₮",
-        location: "Дорнод аймаг, Чойбалсан хот, 70-р байр",
+        location: "Дорнод аймаг",
         details: "Тохилог зочны өрөө, гал тогоо, унтлагын өрөө, үүдний хэсэг • Утас: 94429989",
-        description: "Чойбалсан хотын 70-р байранд байрлалтай, дулаахан, тавилгатай тохилог орон сууц.",
+        description: "Дорнод аймагт байрлалтай, дулаахан, цэвэрхэн, тав тухтай тохилог орон сууц.",
         images: [
-          "att.UdZvdvIASLAso3epSDw2cyXY-CQwld5-lAlmkLli2PQ.jpg",
-          "att.18zMoCwvqC0wXC9gws6h34sP0jyVIs5ruvh0P8la7sY.jpeg",
           "att.829rQG3ozkitYZguYCqYA9U9BLhNY1p_aqMN1_wUVa0.jpeg",
           "att.OGF8KNWeFF4-jYmpkw9-t0T0QiQakaKiR5yJD2IHUUg.jpg",
+          "att.UdZvdvIASLAso3epSDw2cyXY-CQwld5-lAlmkLli2PQ.jpg",
           "att.bjrVC0GmMGG8iza4m-m53XMrRKxSeHF2uNEIEm6E5ls.jpeg",
-          "att.dbE7gq77xu2nnLshVgCwqrR1mKFVHacy0iMwo8JHg80.jpeg"
+          "att.Wj39w4WhxokDZRgd_xzk8ltX6ZscOoyZ2jowjqYGdl4.jpeg"
         ]
       }
     ];
@@ -785,7 +722,6 @@
     let pendingAction = null;
     let adminFilter = "ALL";
     let adminLoggedIn = false;
-
     const slideIndices = { 0: 0, 1: 0, 2: 0 };
 
     function showToast(msg) {
@@ -858,23 +794,12 @@
       if (counter) counter.textContent = `${slideIndices[pIdx] + 1} / ${total}`;
     }
 
-    function stepSlide(pIdx, delta) {
-      setSlide(pIdx, slideIndices[pIdx] + delta);
-    }
+    function stepSlide(pIdx, delta) { setSlide(pIdx, slideIndices[pIdx] + delta); }
 
-    setInterval(() => {
-      PROPERTIES.forEach((_, idx) => {
-        stepSlide(idx, 1);
-      });
-    }, 3500);
+    setInterval(() => { PROPERTIES.forEach((_, idx) => stepSlide(idx, 1)); }, 3500);
 
-    function openModal(id) {
-      document.getElementById(id).classList.add("open");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
     function openLoginModal() {
       if (currentUser) {
@@ -939,14 +864,9 @@
       if (adminLoggedIn) renderAdminRecords();
     }
 
-    function updateCartBadge() {
-      document.getElementById("cart-count").textContent = cart.length;
-    }
+    function updateCartBadge() { document.getElementById("cart-count").textContent = cart.length; }
 
-    function openCartModal() {
-      renderCart();
-      openModal("cart-modal");
-    }
+    function openCartModal() { renderCart(); openModal("cart-modal"); }
 
     function renderCart() {
       const container = document.getElementById("cart-items-container");
@@ -986,14 +906,10 @@
     }
 
     function confirmCartSelection() {
-      if (!cart.length) {
-        showToast("Сагс хоосон байна!");
-        return;
-      }
+      if (!cart.length) { showToast("Сагс хоосон байна!"); return; }
       const userLine = currentUser
         ? `Хэрэглэгч: ${currentUser.name} (${currentUser.contact})`
         : "Хэрэглэгч: Бүртгэлгүй";
-
       const lines = cart.map((c, i) => `${i + 1}. ${c.title} — ${c.priceText} [${c.typeLabel}]`);
       const summaryText = `🎄 Шинэ Жилийн Үл Хөдлөх Хөрөнгийн Сонголт\n${userLine}\nХолбоо барих утас: 94429989\n\n${lines.join("\n")}`;
 
@@ -1004,17 +920,11 @@
 
     function copySummary() {
       const txt = document.getElementById("confirm-summary").textContent;
-      navigator.clipboard?.writeText(txt).then(() => {
-        showToast("Мэдээлэл хуулагдлаа!");
-      }).catch(() => {
-        showToast("Хуулахад бэлэн боллоо.");
-      });
+      navigator.clipboard?.writeText(txt).then(() => showToast("Мэдээлэл хуулагдлаа!"))
+        .catch(() => showToast("Хуулахад бэлэн боллоо."));
     }
 
-    function openAdminModal() {
-      openModal("admin-modal");
-      syncAdminView();
-    }
+    function openAdminModal() { openModal("admin-modal"); syncAdminView(); }
 
     function handleAdminLogin(e) {
       e.preventDefault();
@@ -1029,10 +939,7 @@
       }
     }
 
-    function logoutAdmin() {
-      adminLoggedIn = false;
-      syncAdminView();
-    }
+    function logoutAdmin() { adminLoggedIn = false; syncAdminView(); }
 
     function syncAdminView() {
       document.getElementById("admin-auth-box").style.display = adminLoggedIn ? "none" : "block";
@@ -1040,20 +947,15 @@
       if (adminLoggedIn) renderAdminRecords();
     }
 
-    function setAdminFilter(filter) {
-      adminFilter = filter;
-      renderAdminRecords();
-    }
+    function setAdminFilter(filter) { adminFilter = filter; renderAdminRecords(); }
 
     function renderAdminRecords() {
       const list = document.getElementById("admin-records-list");
       const filtered = records.filter(r => adminFilter === "ALL" ? true : r.type === adminFilter);
-
       if (!filtered.length) {
         list.innerHTML = `<p style="color:var(--muted);">Энэ шүүлтүүрт тохирох бүртгэл алга байна.</p>`;
         return;
       }
-
       list.innerHTML = filtered.map(r => `
         <div class="admin-record">
           <div style="font-weight:700; color:var(--gold-bright);">${r.title} — ${r.priceText}</div>
@@ -1075,12 +977,7 @@
         height: "1",
         width: "1",
         videoId: "2X_XIrOpGCc",
-        playerVars: {
-          autoplay: 0,
-          loop: 1,
-          playlist: "2X_XIrOpGCc",
-          controls: 0
-        },
+        playerVars: { autoplay: 0, loop: 1, playlist: "2X_XIrOpGCc", controls: 0 },
         events: {
           onReady: () => {
             ytPlayer.setVolume(Number(document.getElementById("volume-slider").value));
@@ -1111,9 +1008,7 @@
     }
 
     function setMusicVolume(val) {
-      if (ytPlayer && typeof ytPlayer.setVolume === "function") {
-        ytPlayer.setVolume(Number(val));
-      }
+      if (ytPlayer && typeof ytPlayer.setVolume === "function") ytPlayer.setVolume(Number(val));
     }
 
     createSnow();
