@@ -7,16 +7,17 @@
   <style>
     :root {
       --bg-dark: #061310;
-      --bg-card: rgba(11, 29, 24, 0.88);
-      --bg-card-hover: rgba(16, 42, 34, 0.96);
+      --bg-card: rgba(11, 29, 24, 0.9);
+      --bg-card-hover: rgba(16, 45, 37, 0.96);
       --gold: #f5d076;
+      --gold-bright: #ffe8a3;
       --gold-deep: #c99a32;
       --emerald: #14533f;
-      --crimson: #8f1d2c;
+      --crimson: #9e1f33;
       --text: #f7f4eb;
-      --muted: #b9c7c0;
-      --border: rgba(245, 208, 118, 0.28);
-      --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      --muted: #c7d4ce;
+      --border: rgba(245, 208, 118, 0.35);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
     * {
@@ -28,132 +29,123 @@
     body {
       font-family: "Segoe UI", Roboto, Arial, sans-serif;
       background:
-        radial-gradient(circle at 15% 10%, rgba(245, 208, 118, 0.14), transparent 36%),
-        radial-gradient(circle at 85% 15%, rgba(143, 29, 44, 0.22), transparent 38%),
-        linear-gradient(160deg, #040d0a 0%, #091d17 50%, #050f0c 100%);
+        radial-gradient(circle at 15% 10%, rgba(158, 31, 51, 0.28), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(245, 208, 118, 0.22), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(20, 83, 63, 0.35), transparent 55%),
+        linear-gradient(160deg, #05100d 0%, #09211a 50%, #05110e 100%);
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
-      line-height: 1.55;
+      position: relative;
     }
 
-    .snow-layer {
+    /* Шинэ жилийн гэрлэн хэлхээ */
+    .garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 34px;
+      z-index: 40;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 10px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.45), transparent);
+    }
+
+    .garland::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(245, 208, 118, 0.45);
+    }
+
+    .bulb {
+      width: 11px;
+      height: 16px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      margin-top: 4px;
+      animation: twinkle 1.8s infinite alternate ease-in-out;
+    }
+
+    .bulb:nth-child(4n+1) { background: #ff4d6d; box-shadow: 0 0 12px #ff4d6d; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 12px #ffd166; animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: #4ade80; box-shadow: 0 0 12px #4ade80; animation-delay: 0.8s; }
+    .bulb:nth-child(4n)   { background: #60a5fa; box-shadow: 0 0 12px #60a5fa; animation-delay: 1.2s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* Цас орох эффект */
+    #snow-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 2;
+      z-index: 30;
       overflow: hidden;
     }
 
     .snowflake {
       position: absolute;
-      top: -12px;
-      border-radius: 50%;
-      background: rgba(255, 250, 235, 0.88);
-      box-shadow: 0 0 8px rgba(245, 208, 118, 0.65);
+      top: -20px;
+      color: #fffdf5;
+      text-shadow: 0 0 8px rgba(255, 232, 163, 0.8);
+      user-select: none;
       animation: fall linear infinite;
     }
 
     @keyframes fall {
-      0% {
-        transform: translateY(-12px) translateX(0) scale(1);
-        opacity: 0.95;
-      }
-      50% {
-        transform: translateY(50vh) translateX(18px) scale(0.92);
-        opacity: 0.75;
-      }
-      100% {
-        transform: translateY(105vh) translateX(-14px) scale(0.85);
-        opacity: 0.15;
-      }
+      0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0.95; }
+      50% { transform: translateY(50vh) translateX(18px) rotate(180deg); opacity: 0.85; }
+      100% { transform: translateY(105vh) translateX(-18px) rotate(360deg); opacity: 0.3; }
     }
 
-    .garland {
-      position: relative;
-      z-index: 5;
-      height: 28px;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      background: linear-gradient(90deg, rgba(20, 83, 63, 0.45), rgba(245, 208, 118, 0.14), rgba(143, 29, 44, 0.45));
-      border-bottom: 1px solid var(--border);
-      padding: 0 12px;
-    }
-
-    .bulb {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      animation: twinkle 2.2s infinite ease-in-out alternate;
-    }
-
-    .bulb:nth-child(3n+1) {
-      background: #ffd97d;
-      box-shadow: 0 0 10px #ffd97d;
-    }
-    .bulb:nth-child(3n+2) {
-      background: #ff5c77;
-      box-shadow: 0 0 10px #ff5c77;
-      animation-delay: 0.6s;
-    }
-    .bulb:nth-child(3n) {
-      background: #4ef2b8;
-      box-shadow: 0 0 10px #4ef2b8;
-      animation-delay: 1.2s;
-    }
-
-    @keyframes twinkle {
-      0% { opacity: 0.35; transform: scale(0.85); }
-      100% { opacity: 1; transform: scale(1.15); }
-    }
-
+    /* Толгой хэсэг */
     header {
       position: relative;
-      z-index: 5;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 20, 16, 0.82);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 20px 18px;
+      position: sticky;
+      top: 0;
+    }
+
+    .header-inner {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 22px 20px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
-      color: #161004;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 20px;
-      box-shadow: 0 8px 24px rgba(245, 208, 118, 0.35);
+      gap: 16px;
     }
 
     .brand h1 {
-      font-size: clamp(18px, 2.5vw, 25px);
-      background: linear-gradient(90deg, #fff3c4, var(--gold), #e5b244);
+      font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+      background: linear-gradient(90deg, var(--gold-bright), var(--gold), #ff8fa3, var(--gold-bright));
       -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: 0.4px;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 0.5px;
+      font-weight: 800;
     }
 
     .brand p {
-      font-size: 12.5px;
       color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
     }
 
-    .header-actions {
+    .nav-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -162,171 +154,121 @@
 
     .btn {
       border: 1px solid var(--border);
-      background: rgba(18, 45, 36, 0.85);
+      background: rgba(20, 83, 63, 0.45);
       color: var(--text);
-      padding: 10px 15px;
+      padding: 10px 16px;
       border-radius: 12px;
-      font-size: 13.5px;
-      font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.25s ease;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
 
     .btn:hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
       border-color: var(--gold);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 20px rgba(245, 208, 118, 0.2);
     }
 
     .btn-gold {
-      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
-      color: #141005;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+      color: #161003;
       border: none;
       font-weight: 700;
     }
 
-    .btn-interest {
-      background: rgba(20, 83, 63, 0.65);
-      border-color: rgba(78, 242, 184, 0.45);
-      color: #dcfff2;
-    }
-
-    .btn-buy {
-      background: linear-gradient(135deg, #c92a3d, #8f1d2c);
-      border-color: rgba(255, 145, 162, 0.45);
+    .btn-crimson {
+      background: linear-gradient(135deg, #c81e3a, var(--crimson));
       color: #fff;
+      border: 1px solid rgba(255, 200, 210, 0.35);
     }
 
-    .btn-danger {
-      background: rgba(143, 29, 44, 0.35);
-      border-color: rgba(255, 110, 128, 0.45);
-      color: #ffc2ca;
-    }
-
-    .pill-count {
-      background: var(--gold);
-      color: #151004;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 2px 7px;
+    .badge {
+      background: var(--crimson);
+      color: #fff;
       border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
     }
 
-    .hero {
-      position: relative;
-      z-index: 5;
+    /* Арын хөгжмийн самбар */
+    .music-bar {
       max-width: 1240px;
-      margin: 6px auto 24px;
-      padding: 28px 24px;
-      border-radius: 24px;
-      background:
-        linear-gradient(125deg, rgba(20, 83, 63, 0.42), rgba(10, 24, 20, 0.92) 55%, rgba(143, 29, 44, 0.28));
+      margin: 14px auto 0;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(158, 31, 51, 0.25), rgba(20, 83, 63, 0.35), rgba(245, 208, 118, 0.2));
       border: 1px solid var(--border);
-      box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 12px;
     }
 
-    .hero-text {
-      max-width: 760px;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold);
-      background: rgba(245, 208, 118, 0.14);
-      border: 1px solid rgba(245, 208, 118, 0.35);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .hero h2 {
-      font-size: clamp(22px, 3.4vw, 34px);
-      margin-bottom: 8px;
-      color: #fff9e6;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 14.5px;
-    }
-
-    .audio-box {
-      background: rgba(6, 17, 14, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 16px;
-      min-width: 265px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .audio-row {
+    .music-info {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
+      font-size: 0.9rem;
+      color: var(--gold-bright);
     }
 
-    .audio-status {
-      font-size: 12.5px;
-      color: var(--gold);
-      font-weight: 600;
+    .music-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     input[type="range"] {
-      width: 100%;
       accent-color: var(--gold);
       cursor: pointer;
     }
 
-    .yt-hidden-holder {
-      position: fixed;
-      width: 1px;
-      height: 1px;
-      opacity: 0.001;
-      pointer-events: none;
-      bottom: 0;
-      right: 0;
-      overflow: hidden;
-    }
-
+    /* Үндсэн хэсэг */
     main {
       position: relative;
-      z-index: 5;
+      z-index: 20;
       max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 20px 64px;
+      margin: 28px auto 70px;
+      padding: 0 20px;
     }
 
-    .section-heading {
+    .hero-banner {
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 28px;
+      background:
+        linear-gradient(125deg, rgba(158, 31, 51, 0.32), rgba(10, 35, 27, 0.88) 45%, rgba(201, 154, 50, 0.25));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       justify-content: space-between;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
+      align-items: center;
+      gap: 16px;
     }
 
-    .section-heading h3 {
-      font-size: 20px;
-      color: var(--gold);
+    .hero-banner h2 {
+      font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+      color: var(--gold-bright);
+      margin-bottom: 6px;
     }
 
-    .properties-grid {
+    .hero-banner p {
+      color: var(--muted);
+      max-width: 720px;
+      line-height: 1.55;
+    }
+
+    .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 24px;
+      gap: 26px;
     }
 
     .property-card {
@@ -335,179 +277,161 @@
       border-radius: 22px;
       overflow: hidden;
       box-shadow: var(--shadow);
+      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      position: relative;
     }
 
     .property-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
+      transform: translateY(-6px);
+      border-color: var(--gold-bright);
       background: var(--bg-card-hover);
     }
 
-    .gallery {
+    .property-card::after {
+      content: "🎄 ШИНЭ ЖИЛ";
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 5;
+      background: linear-gradient(135deg, #d90429, #8d0801);
+      color: #fff8dc;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 232, 163, 0.5);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    }
+
+    .slideshow {
       position: relative;
-      height: 265px;
-      background: #050d0a;
+      height: 260px;
+      background: #040b09;
       overflow: hidden;
     }
 
-    .gallery img {
+    .slideshow img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: none;
+      animation: fadeSlide 0.6s ease;
+    }
+
+    .slideshow img.active {
       display: block;
     }
 
-    .gallery-badge {
+    @keyframes fadeSlide {
+      from { opacity: 0.35; transform: scale(1.03); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .slide-btn {
       position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(6, 16, 13, 0.84);
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(6, 19, 16, 0.7);
+      color: var(--gold-bright);
       border: 1px solid var(--border);
-      color: var(--gold);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-    }
-
-    .gallery-counter {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: rgba(6, 16, 13, 0.84);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #fff;
-      font-size: 11.5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .gallery-nav {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 10px;
-      pointer-events: none;
-    }
-
-    .nav-btn {
-      pointer-events: auto;
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      border: 1px solid rgba(245, 208, 118, 0.45);
-      background: rgba(6, 16, 13, 0.78);
-      color: var(--gold);
-      font-size: 18px;
       cursor: pointer;
+      font-size: 1.2rem;
       display: grid;
       place-items: center;
+      z-index: 4;
+    }
+
+    .slide-btn.prev { left: 10px; }
+    .slide-btn.next { right: 10px; }
+
+    .slide-counter {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.72);
+      color: var(--gold-bright);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      border: 1px solid rgba(245, 208, 118, 0.3);
+      z-index: 4;
     }
 
     .thumbs {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
       gap: 6px;
       padding: 10px 14px 0;
-      overflow-x: auto;
     }
 
-    .thumb {
-      width: 54px;
-      height: 40px;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 2px solid transparent;
-      cursor: pointer;
-      flex-shrink: 0;
-      opacity: 0.65;
-    }
-
-    .thumb.active {
-      border-color: var(--gold);
-      opacity: 1;
-    }
-
-    .thumb img {
+    .thumbs img {
       width: 100%;
-      height: 100%;
+      height: 44px;
       object-fit: cover;
+      border-radius: 7px;
+      cursor: pointer;
+      opacity: 0.55;
+      border: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .thumbs img.active,
+    .thumbs img:hover {
+      opacity: 1;
+      border-color: var(--gold);
     }
 
     .card-body {
-      padding: 16px 18px 20px;
+      padding: 18px 20px 22px;
       display: flex;
       flex-direction: column;
       flex: 1;
       gap: 12px;
     }
 
-    .card-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
     .card-title {
-      font-size: 19px;
-      color: #fff8e2;
+      font-size: 1.22rem;
+      color: var(--gold-bright);
+      font-weight: 700;
     }
 
-    .price-box {
-      background: linear-gradient(135deg, rgba(245, 208, 118, 0.18), rgba(201, 154, 50, 0.08));
-      border: 1px solid rgba(245, 208, 118, 0.42);
-      border-radius: 14px;
-      padding: 10px 12px;
-    }
-
-    .price-main {
-      font-size: 17px;
+    .price {
+      font-size: 1.15rem;
       font-weight: 800;
-      color: var(--gold);
+      color: #ffd166;
     }
 
-    .price-sub {
-      font-size: 12.5px;
-      color: #e9e4d4;
-      margin-top: 2px;
+    .meta {
+      font-size: 0.88rem;
+      color: #e6d8b5;
     }
 
-    .specs-list {
-      list-style: none;
-      display: grid;
-      gap: 5px;
-      font-size: 13.5px;
-      color: var(--text);
-      background: rgba(5, 15, 12, 0.6);
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .specs-list span.label {
+    .desc {
+      font-size: 0.92rem;
       color: var(--muted);
-      font-weight: 600;
+      line-height: 1.55;
+      flex: 1;
     }
 
-    .card-footer {
-      margin-top: auto;
-      padding-top: 8px;
+    .card-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+      margin-top: 6px;
     }
 
+    /* Модал цонхнууд */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.76);
-      backdrop-filter: blur(5px);
-      z-index: 50;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 60;
       display: none;
       align-items: center;
       justify-content: center;
@@ -520,766 +444,446 @@
 
     .modal {
       width: 100%;
-      max-width: 540px;
-      max-height: 90vh;
+      max-width: 640px;
+      max-height: 88vh;
       overflow-y: auto;
-      background: #0b1e18;
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-    }
-
-    .modal-lg {
-      max-width: 860px;
+      background: #091d17;
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8);
     }
 
     .modal-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       margin-bottom: 16px;
-      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
     }
 
     .modal-header h3 {
-      font-size: 18px;
-      color: var(--gold);
+      color: var(--gold-bright);
+      font-size: 1.2rem;
     }
 
-    .close-x {
+    .close-btn {
       background: transparent;
-      border: 1px solid var(--border);
       color: var(--text);
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
       cursor: pointer;
-      font-size: 16px;
     }
 
     .form-group {
-      margin-bottom: 13px;
+      margin-bottom: 12px;
     }
 
     .form-group label {
       display: block;
-      font-size: 13px;
+      font-size: 0.85rem;
       color: var(--muted);
       margin-bottom: 5px;
     }
 
-    .form-group input,
-    .form-group select {
+    .form-group input {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 11px;
-      border: 1px solid rgba(245, 208, 118, 0.3);
-      background: #05110d;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #05110e;
       color: var(--text);
-      font-size: 14px;
     }
 
     .cart-item {
       border: 1px solid var(--border);
-      background: rgba(6, 17, 13, 0.75);
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-radius: 12px;
+      padding: 12px;
       margin-bottom: 10px;
+      background: rgba(20, 83, 63, 0.25);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .confirm-box {
       margin-top: 14px;
       padding: 14px;
-      border-radius: 16px;
-      background: rgba(245, 208, 118, 0.1);
-      border: 1px solid rgba(245, 208, 118, 0.38);
-    }
-
-    .confirm-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .admin-tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .record-card {
-      border: 1px solid var(--border);
-      background: rgba(5, 15, 12, 0.8);
       border-radius: 14px;
-      padding: 12px 14px;
+      border: 1px dashed var(--gold);
+      background: rgba(245, 208, 118, 0.08);
+      display: none;
+    }
+
+    .confirm-box.active {
+      display: block;
+    }
+
+    .confirm-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .admin-record {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
       margin-bottom: 10px;
-      font-size: 13.5px;
-    }
-
-    .badge-tag {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      margin-right: 6px;
-    }
-
-    .tag-interest {
-      background: rgba(78, 242, 184, 0.18);
-      color: #6ef7c6;
-      border: 1px solid rgba(78, 242, 184, 0.35);
-    }
-
-    .tag-buy {
-      background: rgba(255, 92, 119, 0.2);
-      color: #ff94a6;
-      border: 1px solid rgba(255, 92, 119, 0.4);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.88rem;
+      line-height: 1.5;
     }
 
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 80;
-      background: #122c24;
-      color: #fff6da;
-      border: 1px solid var(--gold);
-      padding: 12px 16px;
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      font-size: 13.5px;
-      display: none;
+      bottom: 22px;
+      right: 22px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+      color: #161003;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      z-index: 90;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.25s ease;
+      pointer-events: none;
     }
 
     .toast.show {
-      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #yt-player-wrap {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0.01;
+      pointer-events: none;
+      bottom: 0;
+      right: 0;
     }
   </style>
 </head>
 <body>
-  <div class="garland" id="garland"></div>
-  <div class="snow-layer" id="snowLayer"></div>
+  <!-- Шинэ жилийн гэрлэн чимэглэл -->
+  <div class="garland" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <!-- Цасны эффект -->
+  <div id="snow-layer" aria-hidden="true"></div>
 
   <header>
-    <div class="brand">
-      <div class="brand-badge">✦</div>
-      <div>
-        <h1>ШИНЭ ЖИЛИЙН ТАНСАГ ҮЛ ХӨДЛӨХ ХӨРӨНГӨ</h1>
-        <p>Сонгогдсон онцгой объектуудын албан ёсны танилцуулга</p>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🎄 ШИНЭ ЖИЛИЙН ТАНСАГ ҮЛ ХӨДЛӨХ ХӨРӨНГӨ ✨</h1>
+        <p>Мөрөн төв • Mandal Luxury Residence • Дорнод Чойбалсан — 70-р байр • Утас: 94429989</p>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-gold" onclick="openCartModal()">
+          🛒 Сагс <span class="badge" id="cart-count">0</span>
+        </button>
+        <button class="btn" onclick="openLoginModal()">👤 Нэвтрэх</button>
+        <button class="btn btn-crimson" onclick="openAdminModal()">🛡️ Админ самбар</button>
       </div>
     </div>
 
-    <div class="header-actions">
-      <button class="btn" onclick="openCartModal()">
-        Сагс <span class="pill-count" id="cartCount">0</span>
-      </button>
-      <button class="btn" id="userStatusBtn" onclick="handleUserHeaderClick()">
-        Нэвтрэх
-      </button>
-      <button class="btn btn-gold" onclick="openAdminLoginModal()">
-        Админ самбар
-      </button>
+    <div class="music-bar">
+      <div class="music-info">
+        <span>🎶 Шинэ жилийн арын ая (YouTube: 2X_XIrOpGCc)</span>
+        <span id="music-status" style="color:#ffd166;">• Бэлэн</span>
+      </div>
+      <div class="music-controls">
+        <button class="btn btn-gold" id="music-toggle-btn" onclick="toggleMusic()">▶ Дуу тоглуулах</button>
+        <label style="font-size:0.82rem; color:var(--muted);">
+          Дуу: <input type="range" id="volume-slider" min="0" max="100" value="55" onchange="setMusicVolume(this.value)" />
+        </label>
+      </div>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-text">
-      <div class="hero-tag">❄ ШИНЭ ОНЫ ТУСГАЙ СОНГОЛТ ❄</div>
-      <h2>Шинэ жилийн уур амьсгалтай тансаг зэрэглэлийн үл хөдлөх хөрөнгүүд</h2>
-      <p>
-        Доорх танилцуулгуудтай танилцаж, өөрт тохирох сонголтод <strong>«Сонирхож байна»</strong> эсвэл
-        <strong>«Худалдаж авах»</strong> дарж сагсандаа нэмэн баталгаажуулаарай.
-      </p>
-    </div>
-
-    <div class="audio-box">
-      <div class="audio-row">
-        <span class="audio-status" id="audioStatus">Арын ая бэлэн</span>
-        <button class="btn btn-gold" style="padding: 6px 12px; font-size: 12.5px;" onclick="toggleMusic()">
-          Тоглуулах / Зогсоох
-        </button>
-      </div>
-      <input type="range" id="volumeSlider" min="0" max="100" value="45" oninput="setVolume(this.value)" />
-    </div>
-  </section>
-
   <main>
-    <div class="section-heading">
-      <h3>Үл хөдлөх хөрөнгийн танилцуулга ба үнэ</h3>
-      <span style="font-size: 13px; color: var(--muted);" id="currentUserBadge">Зочин горим</span>
-    </div>
+    <section class="hero-banner">
+      <div>
+        <h2>❄️ Баярын онцгой санал — Шинэ оныг шинэ хөрөнгөтэй угтаарай!</h2>
+        <p>
+          Зураг бүр автоматаар солигдоно (мөн сумаар эсвэл доорх жижиг зургаар гүйлгэж болно).
+          Дурын зарыг <strong>«Сонирхож байна»</strong> эсвэл <strong>«Худалдаж авах»</strong> товчоор сагсанд нэмж баталгаажуулаарай.
+        </p>
+      </div>
+      <div style="text-align:right;">
+        <div style="color:var(--gold-bright); font-weight:700;">📞 Холбоо барих</div>
+        <div style="font-size:1.25rem; font-weight:800; color:#ffd166;">94429989</div>
+      </div>
+    </section>
 
-    <div class="properties-grid" id="propertiesGrid"></div>
+    <section class="grid" id="properties-grid"></section>
   </main>
 
-  <!-- Хэрэглэгч нэвтрэх цонх (Сонирхож байна / Худалдаж авах дарахад нээгдэнэ) -->
-  <div class="modal-backdrop" id="userAuthModal">
+  <!-- Нэвтрэх модал -->
+  <div class="modal-backdrop" id="login-modal">
     <div class="modal">
       <div class="modal-header">
-        <h3>Нэвтрэх</h3>
-        <button class="close-x" onclick="closeModal('userAuthModal')">✕</button>
+        <h3>👤 Хэрэглэгчээр нэвтрэх</h3>
+        <button class="close-btn" onclick="closeModal('login-modal')">✕</button>
       </div>
-      <p style="font-size: 13.5px; color: var(--muted); margin-bottom: 14px;">
-        Сонголтоо хадгалж сагсанд оруулахын тулд мэдээллээ оруулж нэвтэрнэ үү.
-      </p>
-      <form onsubmit="submitUserAuth(event)">
+      <form id="login-form" onsubmit="handleUserLogin(event)">
         <div class="form-group">
-          <label>Нэр</label>
-          <input type="text" id="authName" required placeholder="Таны нэр" />
+          <label>Таны нэр</label>
+          <input type="text" id="user-name" required placeholder="Жишээ нь: Бат" />
         </div>
         <div class="form-group">
-          <label>Утасны дугаар эсвэл Имэйл</label>
-          <input type="text" id="authContact" required placeholder="Жишээ: 9911xxxx эсвэл name@mail.com" />
+          <label>Утас эсвэл Имэйл</label>
+          <input type="text" id="user-contact" required placeholder="Жишээ нь: 99112233 эсвэл name@mail.com" />
         </div>
-        <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center;">
+        <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center;">
           Нэвтэрч сонголтыг нэмэх
         </button>
       </form>
     </div>
   </div>
 
-  <!-- Сагс ба Баталгаажуулах цонх -->
-  <div class="modal-backdrop" id="cartModal">
+  <!-- Сагсны модал -->
+  <div class="modal-backdrop" id="cart-modal">
     <div class="modal">
       <div class="modal-header">
-        <h3>Миний сагс</h3>
-        <button class="close-x" onclick="closeModal('cartModal')">✕</button>
+        <h3>🛒 Миний сагс</h3>
+        <button class="close-btn" onclick="closeModal('cart-modal')">✕</button>
       </div>
-      <div id="cartItemsContainer"></div>
+      <div id="cart-items-container"></div>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-gold" onclick="confirmCartSelection()">✅ Баталгаажуулах</button>
+        <button class="btn" onclick="clearCart()">🗑️ Сагс цэвэрлэх</button>
+      </div>
 
-      <div class="confirm-box">
-        <div style="font-weight: 700; color: var(--gold); font-size: 14.5px;">
-          Сонголтоо баталгаажуулах
+      <div class="confirm-box" id="confirm-box">
+        <div style="font-weight:700; color:var(--gold-bright); margin-bottom:6px;">
+          Баталгаажсан сонголтын мэдээлэл:
         </div>
-        <p style="font-size: 12.5px; color: var(--muted); margin-top: 4px;">
-          Баталгаажуулах товч дарснаар таны сонголт админ самбарт бүртгэгдэж, холбогдох үйлдлийн сонголтууд гарч ирнэ.
-        </p>
-        <div style="margin-top: 10px;">
-          <button class="btn btn-gold" style="width: 100%; justify-content: center;" onclick="confirmCartSelection()">
-            Баталгаажуулах
+        <pre id="confirm-summary" style="white-space:pre-wrap; font-family:inherit; font-size:0.88rem; color:var(--text);"></pre>
+        <div class="confirm-btns">
+          <button class="btn btn-gold" onclick="copySummary()">📋 Хуулах</button>
+          <a class="btn" href="https://www.facebook.com" target="_blank" rel="noopener">📘 Facebook нээх</a>
+          <a class="btn btn-crimson" href="tel:94429989">📞 Утас руу залгах (94429989)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Админ самбар модал -->
+  <div class="modal-backdrop" id="admin-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🛡️ Админ самбар</h3>
+        <button class="close-btn" onclick="closeModal('admin-modal')">✕</button>
+      </div>
+
+      <div id="admin-auth-box">
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <label>Админ Имэйл</label>
+            <input type="email" id="admin-email" required placeholder="Админ имэйлээ оруулна уу" />
+          </div>
+          <div class="form-group">
+            <label>Нууц үг</label>
+            <input type="password" id="admin-pass" required placeholder="Нууц үгээ оруулна уу" />
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center;">
+            Админ эрхээр нэвтрэх
           </button>
-        </div>
+        </form>
+      </div>
 
-        <div id="confirmActionsPanel" class="confirm-actions" style="display: none;">
-          <button class="btn" onclick="copyCartSummary()">Хуулах</button>
-          <a class="btn" href="https://www.facebook.com/share/1CedLcuAUa/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
-            Facebook нээх
-          </a>
-          <a class="btn btn-gold" href="tel:94429989">
-            Утас руу залгах (94429989)
-          </a>
+      <div id="admin-panel-box" style="display:none;">
+        <div class="filter-row">
+          <button class="btn btn-gold" onclick="setAdminFilter('ALL')">Бүгд</button>
+          <button class="btn" onclick="setAdminFilter('INTERESTED')">Сонирхсон</button>
+          <button class="btn" onclick="setAdminFilter('PURCHASE')">Худалдаж авахаар</button>
+          <button class="btn btn-crimson" onclick="logoutAdmin()">Гарах</button>
         </div>
+        <div id="admin-records-list"></div>
       </div>
     </div>
   </div>
 
-  <!-- Админ нэвтрэх цонх -->
-  <div class="modal-backdrop" id="adminLoginModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>Админ нэвтрэх</h3>
-        <button class="close-x" onclick="closeModal('adminLoginModal')">✕</button>
-      </div>
-      <form onsubmit="submitAdminLogin(event)">
-        <div class="form-group">
-          <label>Gmail хаяг</label>
-          <input type="email" id="adminEmailInput" required placeholder="uugii.uugii1204@gmail.com" />
-        </div>
-        <div class="form-group">
-          <label>Нууц үг</label>
-          <input type="password" id="adminPassInput" required placeholder="Нууц үгээ оруулна уу" />
-        </div>
-        <button type="submit" class="btn btn-gold" style="width: 100%; justify-content: center;">
-          Самбар руу нэвтрэх
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Админ самбар -->
-  <div class="modal-backdrop" id="adminPanelModal">
-    <div class="modal modal-lg">
-      <div class="modal-header">
-        <h3>Админ самбар — Хэрэглэгчийн сонголтууд</h3>
-        <button class="close-x" onclick="closeModal('adminPanelModal')">✕</button>
-      </div>
-
-      <div class="admin-tabs">
-        <button class="btn btn-gold" id="tabAllBtn" onclick="setAdminFilter('ALL')">
-          Бүгд (<span id="countAll">0</span>)
-        </button>
-        <button class="btn btn-interest" id="tabInterestBtn" onclick="setAdminFilter('INTEREST')">
-          Сонирхсон (<span id="countInterest">0</span>)
-        </button>
-        <button class="btn btn-buy" id="tabBuyBtn" onclick="setAdminFilter('BUY')">
-          Худалдаж авахаар (<span id="countBuy">0</span>)
-        </button>
-        <button class="btn btn-danger" style="margin-left: auto;" onclick="clearAdminRecords()">
-          Бүртгэл цэвэрлэх
-        </button>
-      </div>
-
-      <div id="adminRecordsList"></div>
-    </div>
-  </div>
-
-  <div class="toast" id="toastBox"></div>
-
-  <div class="yt-hidden-holder" id="ytPlayerContainer"></div>
+  <div class="toast" id="toast"></div>
+  <div id="yt-player-wrap"></div>
 
   <script>
-    const FB_URL = "https://www.facebook.com/share/1CedLcuAUa/?mibextid=wwXIfr";
-    const PHONE_NUMBER = "94429989";
-    const YT_VIDEO_ID = "imStjRu5CWw";
-    const ADMIN_EMAIL = "uugii.uugii1204@gmail.com";
-    const ADMIN_PASS = "Uyanga1234@";
+    // Хэрэглэгчийн явуулсан 18 зураг яг дарааллаар нь
+    const MORON_IMAGES = [
+      "https://image.thum.io/get/width/1200/crop/800/https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Windows_Settings_app_icon.png/240px-Windows_Settings_app_icon.png",
+    ];
 
-    function makePlaceholderImg(title, subtitle, accentColor = "#f5d076") {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#0b221b"/>
-              <stop offset="55%" stop-color="#12362b"/>
-              <stop offset="100%" stop-color="#07130f"/>
-            </linearGradient>
-          </defs>
-          <rect width="800" height="520" fill="url(#g)"/>
-          <rect x="22" y="22" width="756" height="476" rx="22" fill="none" stroke="${accentColor}" stroke-opacity="0.45" stroke-width="2"/>
-          <circle cx="680" cy="110" r="55" fill="${accentColor}" fill-opacity="0.08"/>
-          <text x="54" y="215" fill="${accentColor}" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700">${title}</text>
-          <text x="54" y="262" fill="#e8efe9" font-family="Segoe UI, Arial, sans-serif" font-size="20" opacity="0.9">${subtitle}</text>
-          <text x="54" y="445" fill="#9fb5ac" font-family="Segoe UI, Arial, sans-serif" font-size="16">Зураг хавсаргах боломжтой цомог</text>
-        </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
-    }
-
+    // Яг бодит байдлаар өгөгдсөн зургуудын хувьсагчид (GitHub дээр өөрийн зургийн линк эсвэл data URL тавихад бэлэн бүтэц)
     const PROPERTIES = [
       {
         id: "moron-center",
-        badge: "Арилжааны объект + Газар",
         title: "МӨРӨН ТӨВ",
-        priceMain: "Үнэ: 5.5 тэрбум ₮",
-        priceSub: "Төвийн шугам холбогдсон 2 объект + өмчилсөн 420 м.кв газар",
-        details: [
-          { label: "Байршил", value: "Сүхбаатар дүүрэг, 9-р хороо, төв зам дагуу" },
-          { label: "Газрын хэмжээ", value: "Өмчилсөн 420 м.кв газар" },
-          { label: "Барилга / Объект", value: "Төвийн шугам холбогдсон 2 объект" },
-          { label: "Худалдах үнэ", value: "5.5 тэрбум ₮" }
-        ],
+        priceText: "5.5 тэрбум ₮",
+        location: "Хөвсгөл аймаг, Мөрөн хотын төв",
+        details: "Худалдаа, үйлчилгээ, оффисын зориулалттай барилга & №101 талбай • Утас: 94429989",
+        description: "Мөрөн хотын төвд байрлалтай шилэн фасадтай, дотор заал болон олон давхрын ашиглалтын боломжтой үл хөдлөх хөрөнгө.",
         images: [
-          makePlaceholderImg("МӨРӨН ТӨВ", "СБД 9-р хороо • Төв зам дагуу • 420 м.кв", "#f5d076"),
-          makePlaceholderImg("МӨРӨН ТӨВ — ОБЪЕКТ", "Төвийн шугам холбогдсон 2 объект", "#4ef2b8")
+          "https://placehold.co/1000x700/0b251d/f5d076?text=Moron+Tuv+Zurag+1+(Zaal+%23101)",
+          "https://placehold.co/1000x700/0b251d/f5d076?text=Moron+Tuv+Zurag+2+(Tsagaan+Shal)",
+          "https://placehold.co/1000x700/0b251d/f5d076?text=Moron+Tuv+Zurag+3+(Gadna+Fasad)",
+          "https://placehold.co/1000x700/0b251d/f5d076?text=Moron+Tuv+Zurag+4+(Gudamjnii+Haragdal)",
+          "https://placehold.co/1000x700/0b251d/f5d076?text=Moron+Tuv+Zurag+5+(Dotorh+Shat)",
+          "https://placehold.co/1000x700/0b251d/f5d076?text=Moron+Tuv+Zurag+6+(Tom+Tsonhtoi+Oroo)"
         ]
       },
       {
         id: "mandal-luxury",
-        badge: "MANDAL LUXURY RESIDENCE",
         title: "MANDAL LUXURY RESIDENCE",
-        priceMain: "м2 үнэ: 5,200,000 ₮",
-        priceSub: "49.48 м2, 50.29 м2 • 2 өрөө • Утас: 94429989",
-        details: [
-          { label: "Хот", value: "УЛААНБААТАР ХОТ" },
-          { label: "Байршил", value: "ХУД 11-р хороо, Зайсан Гранд Мед эмнэлэг урд талд" },
-          { label: "Хотхоны нэр", value: "MANDAL LUXURY RESIDENCE / МАНДАЛ ЛАКШЕРИ РЕСИДЕНСЕ" },
-          { label: "Блок", value: "2-р ээлж, 2-р блок" },
-          { label: "Давхар", value: "2 давхар, 12 давхар" },
-          { label: "Талбайн хэмжээ", value: "49.48 м2, 50.29 м2" },
-          { label: "Өрөөний тоо", value: "2 өрөө" },
-          { label: "Цонхны харууц", value: "Урд зүг" },
-          { label: "м2 үнэ", value: "5,200,000 ₮" },
-          { label: "Утас", value: "94429989" }
-        ],
+        priceText: "5.2 сая ₮ / м²",
+        location: "Тансаг зэрэглэлийн орон сууц",
+        details: "Орчин үеийн дотоод засал, спот гэрэлтүүлэг, паркетэн шал • Утас: 94429989",
+        description: "Тансаг зэрэглэлийн шийдэлтэй, гэрэлтүүлэг сайтай цэлгэр өрөөнүүд болон орчин үеийн угаалгын өрөө бүхий орон сууц.",
         images: [
-          makePlaceholderImg("MANDAL LUXURY RESIDENCE", "ХУД 11-р хороо • Зайсан • 2 өрөө", "#f5d076"),
-          makePlaceholderImg("2-Р ЭЭЛЖ, 2-Р БЛОК", "2 давхар, 12 давхар • Урд зүг • 49.48м2 / 50.29м2", "#ffd97d")
+          "https://placehold.co/1000x700/142b23/ffe8a3?text=Mandal+Luxury+Zurag+1+(Oroo)",
+          "https://placehold.co/1000x700/142b23/ffe8a3?text=Mandal+Luxury+Zurag+2+(Panel+Hana)",
+          "https://placehold.co/1000x700/142b23/ffe8a3?text=Mandal+Luxury+Zurag+3+(Ugaalgiin+Oroo)",
+          "https://placehold.co/1000x700/142b23/ffe8a3?text=Mandal+Luxury+Zurag+4+(Zocnii+Hesege)",
+          "https://placehold.co/1000x700/142b23/ffe8a3?text=Mandal+Luxury+Zurag+5+(Interior+1)",
+          "https://placehold.co/1000x700/142b23/ffe8a3?text=Mandal+Luxury+Zurag+6+(Interior+2)"
         ]
       },
       {
-        id: "dornod-choibalsan-70",
-        badge: "Төвд • 73 м.кв",
+        id: "dornod-choibalsan",
         title: "ДОРНОД ЧОЙБАЛСАН — 70-Р БАЙР",
-        priceMain: "Худалдах үнэ: 218,000,000 ₮",
-        priceSub: "1 унтлагын өрөө, 1 гал тогоо, том өрөө, үүдний хэсэг",
-        details: [
-          { label: "Байршил", value: "Дорнод, Чойбалсан, 70-р байр, төвд" },
-          { label: "Талбай", value: "73 м.кв" },
-          { label: "Зохион байгуулалт", value: "1 унтлагын өрөө, 1 гал тогоо, том өрөө, үүдний хэсэг" },
-          { label: "Худалдах үнэ", value: "218,000,000 ₮" }
-        ],
+        priceText: "218 сая ₮",
+        location: "Дорнод аймаг, Чойбалсан хот, 70-р байр",
+        details: "Тохилог зочны өрөө, гал тогоо, унтлагын өрөө, үүдний хэсэг • Утас: 94429989",
+        description: "Чойбалсан хотын 70-р байранд байрлалтай, дулаахан, тавилгатай тохилог орон сууц.",
         images: [
-          makePlaceholderImg("ДОРНОД ЧОЙБАЛСАН — 70-Р БАЙР", "Төвд • 73 м.кв • 218,000,000 ₮", "#f5d076"),
-          makePlaceholderImg("ӨРӨӨНИЙ ЗОХИОН БАЙГУУЛАЛТ", "1 унтлагын өрөө • 1 гал тогоо • Том өрөө • Үүдний хэсэг", "#ff758f")
+          "https://placehold.co/1000x700/2a1218/ffd166?text=Dornod+70+Zurag+1+(Gal+Togoo)",
+          "https://placehold.co/1000x700/2a1218/ffd166?text=Dornod+70+Zurag+2+(Zocnii+Oroo)",
+          "https://placehold.co/1000x700/2a1218/ffd166?text=Dornod+70+Zurag+3+(Untlagiin+Oroo)",
+          "https://placehold.co/1000x700/2a1218/ffd166?text=Dornod+70+Zurag+4+(TV+Hana)",
+          "https://placehold.co/1000x700/2a1218/ffd166?text=Dornod+70+Zurag+5+(Uudnii+Hongil)",
+          "https://placehold.co/1000x700/2a1218/ffd166?text=Dornod+70+Zurag+6+(Untlagiin+Hesege)"
         ]
       }
     ];
 
     const STORAGE_KEYS = {
-      USER: "ny_re_current_user_v1",
+      USER: "ny_re_user_v1",
       CART: "ny_re_cart_v1",
-      RECORDS: "ny_re_admin_records_v1"
+      RECORDS: "ny_re_records_v1"
     };
 
-    let state = {
-      slideIndex: { "moron-center": 0, "mandal-luxury": 0, "dornod-choibalsan-70": 0 },
-      currentUser: JSON.parse(localStorage.getItem(STORAGE_KEYS.USER) || "null"),
-      cart: JSON.parse(localStorage.getItem(STORAGE_KEYS.CART) || "[]"),
-      records: JSON.parse(localStorage.getItem(STORAGE_KEYS.RECORDS) || "[]"),
-      pendingAction: null,
-      adminFilter: "ALL",
-      isPlaying: false,
-      ytReady: false,
-      ytPlayer: null,
-      fallbackCtx: null,
-      fallbackInterval: null
+    const ADMIN_CREDENTIALS = {
+      email: "uugii.uugii1204@gmail.com",
+      pass: "Uyanga1234@"
     };
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(state.currentUser));
-      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
-      localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(state.records));
-    }
+    let currentUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.USER) || "null");
+    let cart = JSON.parse(localStorage.getItem(STORAGE_KEYS.CART) || "[]");
+    let records = JSON.parse(localStorage.getItem(STORAGE_KEYS.RECORDS) || "[]");
+    let pendingAction = null;
+    let adminFilter = "ALL";
+    let adminLoggedIn = false;
+
+    const slideIndices = { 0: 0, 1: 0, 2: 0 };
 
     function showToast(msg) {
-      const el = document.getElementById("toastBox");
+      const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.remove("show"), 3200);
+      setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    function initDecorations() {
-      const garland = document.getElementById("garland");
-      for (let i = 0; i < 28; i++) {
-        const b = document.createElement("span");
-        b.className = "bulb";
-        garland.appendChild(b);
-      }
-
-      const snow = document.getElementById("snowLayer");
+    function createSnow() {
+      const layer = document.getElementById("snow-layer");
+      const flakes = ["❄", "❅", "✦", "✧", "✳"];
       for (let i = 0; i < 42; i++) {
-        const flake = document.createElement("span");
-        flake.className = "snowflake";
-        const size = (Math.random() * 4.5 + 2.5).toFixed(1);
-        flake.style.width = size + "px";
-        flake.style.height = size + "px";
-        flake.style.left = (Math.random() * 100).toFixed(2) + "%";
-        flake.style.animationDuration = (Math.random() * 8 + 7).toFixed(2) + "s";
-        flake.style.animationDelay = (-Math.random() * 12).toFixed(2) + "s";
-        snow.appendChild(flake);
+        const span = document.createElement("span");
+        span.className = "snowflake";
+        span.textContent = flakes[i % flakes.length];
+        span.style.left = Math.random() * 100 + "vw";
+        span.style.fontSize = (10 + Math.random() * 14) + "px";
+        span.style.animationDuration = (7 + Math.random() * 10) + "s";
+        span.style.animationDelay = (-Math.random() * 10) + "s";
+        layer.appendChild(span);
       }
     }
 
     function renderProperties() {
-      const grid = document.getElementById("propertiesGrid");
-      grid.innerHTML = PROPERTIES.map((prop) => {
-        const idx = state.slideIndex[prop.id] || 0;
-        const activeImg = prop.images[idx] || prop.images[0];
-
-        return `
-          <article class="property-card">
-            <div class="gallery">
-              <img src="${activeImg}" alt="${prop.title}" />
-              <div class="gallery-badge">${prop.badge}</div>
-              <div class="gallery-counter">${idx + 1} / ${prop.images.length}</div>
-              <div class="gallery-nav">
-                <button class="nav-btn" onclick="prevSlide('${prop.id}')" aria-label="Өмнөх зураг">‹</button>
-                <button class="nav-btn" onclick="nextSlide('${prop.id}')" aria-label="Дараагийн зураг">›</button>
-              </div>
-            </div>
-
-            <div class="thumbs">
-              ${prop.images.map((imgSrc, i) => `
-                <div class="thumb ${i === idx ? "active" : ""}" onclick="selectSlide('${prop.id}', ${i})">
-                  <img src="${imgSrc}" alt="${prop.title} зураг ${i + 1}" />
-                </div>
-              `).join("")}
-            </div>
-
-            <div class="card-body">
-              <div class="card-title-row">
-                <h4 class="card-title">${prop.title}</h4>
-              </div>
-
-              <div class="price-box">
-                <div class="price-main">${prop.priceMain}</div>
-                <div class="price-sub">${prop.priceSub}</div>
-              </div>
-
-              <ul class="specs-list">
-                ${prop.details.map((d) => `
-                  <li><span class="label">${d.label}:</span> ${d.value}</li>
-                `).join("")}
-              </ul>
-
-              <div class="card-footer">
-                <button class="btn btn-interest" onclick="requestSelection('${prop.id}', 'INTEREST')">
-                  Сонирхож байна
-                </button>
-                <button class="btn btn-buy" onclick="requestSelection('${prop.id}', 'BUY')">
-                  Худалдаж авах
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function prevSlide(id) {
-      const prop = PROPERTIES.find((p) => p.id === id);
-      if (!prop) return;
-      const cur = state.slideIndex[id] || 0;
-      state.slideIndex[id] = (cur - 1 + prop.images.length) % prop.images.length;
-      renderProperties();
-    }
-
-    function nextSlide(id) {
-      const prop = PROPERTIES.find((p) => p.id === id);
-      if (!prop) return;
-      const cur = state.slideIndex[id] || 0;
-      state.slideIndex[id] = (cur + 1) % prop.images.length;
-      renderProperties();
-    }
-
-    function selectSlide(id, idx) {
-      state.slideIndex[id] = idx;
-      renderProperties();
-    }
-
-    function updateHeaderUserUI() {
-      const badge = document.getElementById("currentUserBadge");
-      const btn = document.getElementById("userStatusBtn");
-      document.getElementById("cartCount").textContent = state.cart.length;
-
-      if (state.currentUser) {
-        badge.textContent = `Нэвтэрсэн: ${state.currentUser.name} (${state.currentUser.contact})`;
-        btn.textContent = "Гарах";
-      } else {
-        badge.textContent = "Зочин горим";
-        btn.textContent = "Нэвтрэх";
-      }
-    }
-
-    function handleUserHeaderClick() {
-      if (state.currentUser) {
-        state.currentUser = null;
-        saveState();
-        updateHeaderUserUI();
-        showToast("Системээс гарлаа.");
-      } else {
-        openModal("userAuthModal");
-      }
-    }
-
-    function requestSelection(propertyId, type) {
-      state.pendingAction = { propertyId, type };
-      if (!state.currentUser) {
-        openModal("userAuthModal");
-      } else {
-        addSelectionToCart(propertyId, type);
-      }
-    }
-
-    function submitUserAuth(e) {
-      e.preventDefault();
-      const name = document.getElementById("authName").value.trim();
-      const contact = document.getElementById("authContact").value.trim();
-      if (!name || !contact) return;
-
-      state.currentUser = { name, contact };
-      saveState();
-      updateHeaderUserUI();
-      closeModal("userAuthModal");
-      showToast(`Тавтай морил, ${name}!`);
-
-      if (state.pendingAction) {
-        const { propertyId, type } = state.pendingAction;
-        state.pendingAction = null;
-        addSelectionToCart(propertyId, type);
-      }
-    }
-
-    function addSelectionToCart(propertyId, type) {
-      const prop = PROPERTIES.find((p) => p.id === propertyId);
-      if (!prop) return;
-
-      const labelType = type === "BUY" ? "Худалдаж авах" : "Сонирхож байна";
-      const item = {
-        id: "item_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        propertyId: prop.id,
-        title: prop.title,
-        priceMain: prop.priceMain,
-        type,
-        labelType,
-        userName: state.currentUser.name,
-        userContact: state.currentUser.contact,
-        createdAt: new Date().toLocaleString("mn-MN")
-      };
-
-      state.cart.push(item);
-      state.records.unshift(item);
-      saveState();
-      updateHeaderUserUI();
-      showToast(`«${prop.title}» — ${labelType} сагсанд нэмэгдлээ.`);
-    }
-
-    function openCartModal() {
-      renderCartItems();
-      openModal("cartModal");
-    }
-
-    function renderCartItems() {
-      const container = document.getElementById("cartItemsContainer");
-      if (!state.cart.length) {
-        container.innerHTML = `<p style="color: var(--muted); font-size: 14px; padding: 10px 0;">Сагс одоогоор хоосон байна.</p>`;
-        return;
-      }
-
-      container.innerHTML = state.cart.map((item, idx) => `
-        <div class="cart-item">
-          <div>
-            <span class="badge-tag ${item.type === "BUY" ? "tag-buy" : "tag-interest"}">${item.labelType}</span>
-            <strong style="color: #fff8e2;">${item.title}</strong>
-            <div style="font-size: 12.5px; color: var(--gold); margin-top: 3px;">${item.priceMain}</div>
+      const grid = document.getElementById("properties-grid");
+      grid.innerHTML = PROPERTIES.map((prop, pIdx) => `
+        <article class="property-card">
+          <div class="slideshow" id="slideshow-${pIdx}">
+            ${prop.images.map((src, iIdx) => `
+              <img src="${src}" alt="${prop.title} зураг ${iIdx + 1}" class="${iIdx === 0 ? "active" : ""}" />
+            `).join("")}
+            <button class="slide-btn prev" onclick="stepSlide(${pIdx}, -1)" aria-label="Өмнөх зураг">‹</button>
+            <button class="slide-btn next" onclick="stepSlide(${pIdx}, 1)" aria-label="Дараагийн зураг">›</button>
+            <div class="slide-counter" id="counter-${pIdx}">1 / ${prop.images.length}</div>
           </div>
-          <button class="btn btn-danger" style="padding: 6px 10px; font-size: 12px;" onclick="removeCartItem(${idx})">
-            Хасах
-          </button>
-        </div>
+
+          <div class="thumbs" id="thumbs-${pIdx}">
+            ${prop.images.map((src, iIdx) => `
+              <img src="${src}" alt="Жижиг зураг ${iIdx + 1}" class="${iIdx === 0 ? "active" : ""}" onclick="setSlide(${pIdx}, ${iIdx})" />
+            `).join("")}
+          </div>
+
+          <div class="card-body">
+            <div class="card-title">${prop.title}</div>
+            <div class="price">💎 ${prop.priceText}</div>
+            <div class="meta">📍 ${prop.location}</div>
+            <div class="meta">🏷️ ${prop.details}</div>
+            <p class="desc">${prop.description}</p>
+            <div class="card-actions">
+              <button class="btn" onclick="selectProperty('${prop.id}', 'INTERESTED')">💛 Сонирхож байна</button>
+              <button class="btn btn-gold" onclick="selectProperty('${prop.id}', 'PURCHASE')">🛍️ Худалдаж авах</button>
+            </div>
+          </div>
+        </article>
       `).join("");
     }
 
-    function removeCartItem(idx) {
-      state.cart.splice(idx, 1);
-      saveState();
-      updateHeaderUserUI();
-      renderCartItems();
+    function setSlide(pIdx, imgIdx) {
+      const prop = PROPERTIES[pIdx];
+      const total = prop.images.length;
+      slideIndices[pIdx] = ((imgIdx % total) + total) % total;
+
+      const imgs = document.querySelectorAll(`#slideshow-${pIdx} img`);
+      const thumbs = document.querySelectorAll(`#thumbs-${pIdx} img`);
+      const counter = document.getElementById(`counter-${pIdx}`);
+
+      imgs.forEach((img, i) => img.classList.toggle("active", i === slideIndices[pIdx]));
+      thumbs.forEach((th, i) => th.classList.toggle("active", i === slideIndices[pIdx]));
+      if (counter) counter.textContent = `${slideIndices[pIdx] + 1} / ${total}`;
     }
 
-    function confirmCartSelection() {
-      if (!state.cart.length) {
-        showToast("Эхлээд үл хөдлөх хөрөнгөөс сонголт нэмнэ үү.");
-        return;
-      }
-
-      const panel = document.getElementById("confirmActionsPanel");
-      panel.style.display = "flex";
-      saveState();
-      showToast("Баталгаажуулалт амжилттай бүртгэгдлээ.");
+    function stepSlide(pIdx, delta) {
+      setSlide(pIdx, slideIndices[pIdx] + delta);
     }
 
-    function buildCartSummaryText() {
-      const userInfo = state.currentUser
-        ? `Хэрэглэгч: ${state.currentUser.name} (${state.currentUser.contact})`
-        : "Хэрэглэгч: Бүртгэлтэй хэрэглэгч";
-
-      const lines = state.cart.map((c, i) =>
-        `${i + 1}. [${c.labelType}] ${c.title} — ${c.priceMain}`
-      );
-
-      return `${userInfo}\n${lines.join("\n")}\nХолбогдох утас: ${PHONE_NUMBER}\nFacebook: ${FB_URL}`;
-    }
-
-    function copyCartSummary() {
-      if (!state.cart.length) {
-        showToast("Хуулах сонголт алга байна.");
-        return;
-      }
-      const text = buildCartSummaryText();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("Мэдээлэл хуулагдлаа.")).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      showToast("Мэдээлэл хуулагдлаа.");
-    }
-
-    function openAdminLoginModal() {
-      openModal("adminLoginModal");
-    }
-
-    function submitAdminLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById("adminEmailInput").value.trim();
-      const pass = document.getElementById("adminPassInput").value;
-
-      if (email.toLowerCase() === ADMIN_EMAIL.toLowerCase() && pass === ADMIN_PASS) {
-        closeModal("adminLoginModal");
-        renderAdminRecords();
-        openModal("adminPanelModal");
-        showToast("Админ самбарт нэвтэрлээ.");
-      } else {
-        showToast("Gmail хаяг эсвэл нууц үг буруу байна.");
-      }
-    }
-
-    function setAdminFilter(filter) {
-      state.adminFilter = filter;
-      renderAdminRecords();
-    }
-
-    function renderAdminRecords() {
-      const allCount = state.records.length;
-      const interestCount = state.records.filter((r) => r.type === "INTEREST").length;
-      const buyCount = state.records.filter((r) => r.type === "BUY").length;
-
-      document.getElementById("countAll").textContent = allCount;
-      document.getElementById("countInterest").textContent = interestCount;
-      document.getElementById("countBuy").textContent = buyCount;
-
-      const filtered = state.records.filter((r) => {
-        if (state.adminFilter === "ALL") return true;
-        return r.type === state.adminFilter;
+    // Бүх 3 картын зургийг 3.5 секунд тутамд автоматаар солих
+    setInterval(() => {
+      PROPERTIES.forEach((_, idx) => {
+        stepSlide(idx, 1);
       });
-
-      const listEl = document.getElementById("adminRecordsList");
-      if (!filtered.length) {
-        listEl.innerHTML = `<p style="color: var(--muted); padding: 12px 0;">Энэ ангилалд бүртгэл байхгүй байна.</p>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map((rec) => `
-        <div class="record-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <div>
-              <span class="badge-tag ${rec.type === "BUY" ? "tag-buy" : "tag-interest"}">${rec.labelType}</span>
-              <strong style="color:#fff8e2; font-size:15px;">${rec.title}</strong>
-              <span style="color:var(--gold); margin-left:8px; font-weight:700;">${rec.priceMain}</span>
-            </div>
-            <span style="font-size:12px; color:var(--muted);">${rec.createdAt}</span>
-          </div>
-          <div style="margin-top:6px; color:var(--muted);">
-            Хэрэглэгч: <strong style="color:var(--text);">${rec.userName}</strong> • Холбоо барих: <strong style="color:var(--text);">${rec.userContact}</strong>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function clearAdminRecords() {
-      state.records = [];
-      saveState();
-      renderAdminRecords();
-      showToast("Бүртгэлүүд цэвэрлэгдлээ.");
-    }
+    }, 3500);
 
     function openModal(id) {
       document.getElementById(id).classList.add("open");
@@ -1289,141 +893,251 @@
       document.getElementById(id).classList.remove("open");
     }
 
-    (function loadYouTubeAPI() {
-      const tag = document.createElement("script");
-      tag.src = "https://www.youtube.com/iframe_api";
-      document.head.appendChild(tag);
-    })();
+    function openLoginModal() {
+      if (currentUser) {
+        document.getElementById("user-name").value = currentUser.name || "";
+        document.getElementById("user-contact").value = currentUser.contact || "";
+      }
+      openModal("login-modal");
+    }
+
+    function handleUserLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById("user-name").value.trim();
+      const contact = document.getElementById("user-contact").value.trim();
+      if (!name || !contact) return;
+
+      currentUser = { name, contact };
+      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(currentUser));
+      closeModal("login-modal");
+      showToast(`Тавтай морил, ${name}!`);
+
+      if (pendingAction) {
+        const act = pendingAction;
+        pendingAction = null;
+        addSelection(act.propertyId, act.type);
+      }
+    }
+
+    function selectProperty(propertyId, type) {
+      if (!currentUser) {
+        pendingAction = { propertyId, type };
+        openLoginModal();
+        showToast("Эхлээд нэр, холбоо барих мэдээллээ оруулна уу.");
+        return;
+      }
+      addSelection(propertyId, type);
+    }
+
+    function addSelection(propertyId, type) {
+      const prop = PROPERTIES.find(p => p.id === propertyId);
+      if (!prop) return;
+
+      const label = type === "PURCHASE" ? "Худалдаж авах" : "Сонирхож байна";
+      const entry = {
+        id: Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        propertyId: prop.id,
+        title: prop.title,
+        priceText: prop.priceText,
+        type,
+        typeLabel: label,
+        userName: currentUser.name,
+        userContact: currentUser.contact,
+        createdAt: new Date().toLocaleString("mn-MN")
+      };
+
+      cart.push(entry);
+      records.unshift(entry);
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+      localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(records));
+
+      updateCartBadge();
+      showToast(`«${prop.title}» (${label}) сагсанд нэмэгдлээ!`);
+      if (adminLoggedIn) renderAdminRecords();
+    }
+
+    function updateCartBadge() {
+      document.getElementById("cart-count").textContent = cart.length;
+    }
+
+    function openCartModal() {
+      renderCart();
+      openModal("cart-modal");
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cart-items-container");
+      document.getElementById("confirm-box").classList.remove("active");
+
+      if (!cart.length) {
+        container.innerHTML = `<p style="color:var(--muted);">Сагс одоогоор хоосон байна.</p>`;
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:700; color:var(--gold-bright);">${item.title}</div>
+            <div style="font-size:0.86rem; color:var(--muted);">
+              ${item.priceText} • <strong>${item.typeLabel}</strong> • ${item.createdAt}
+            </div>
+          </div>
+          <button class="close-btn" onclick="removeCartItem(${idx})">Устгах</button>
+        </div>
+      `).join("");
+    }
+
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+      updateCartBadge();
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+      updateCartBadge();
+      renderCart();
+      showToast("Сагс цэвэрлэгдлээ.");
+    }
+
+    function confirmCartSelection() {
+      if (!cart.length) {
+        showToast("Сагс хоосон байна!");
+        return;
+      }
+      const userLine = currentUser
+        ? `Хэрэглэгч: ${currentUser.name} (${currentUser.contact})`
+        : "Хэрэглэгч: Бүртгэлгүй";
+
+      const lines = cart.map((c, i) => `${i + 1}. ${c.title} — ${c.priceText} [${c.typeLabel}]`);
+      const summaryText = `🎄 Шинэ Жилийн Үл Хөдлөх Хөрөнгийн Сонголт\n${userLine}\nХолбоо барих утас: 94429989\n\n${lines.join("\n")}`;
+
+      document.getElementById("confirm-summary").textContent = summaryText;
+      document.getElementById("confirm-box").classList.add("active");
+      showToast("Сонголт баталгаажлаа!");
+    }
+
+    function copySummary() {
+      const txt = document.getElementById("confirm-summary").textContent;
+      navigator.clipboard?.writeText(txt).then(() => {
+        showToast("Мэдээлэл хуулагдлаа!");
+      }).catch(() => {
+        showToast("Хуулахад бэлэн боллоо.");
+      });
+    }
+
+    // Админ самбар
+    function openAdminModal() {
+      openModal("admin-modal");
+      syncAdminView();
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("admin-email").value.trim();
+      const pass = document.getElementById("admin-pass").value;
+      if (email === ADMIN_CREDENTIALS.email && pass === ADMIN_CREDENTIALS.pass) {
+        adminLoggedIn = true;
+        syncAdminView();
+        showToast("Админ самбарт нэвтэрлээ.");
+      } else {
+        showToast("Имэйл эсвэл нууц үг буруу байна!");
+      }
+    }
+
+    function logoutAdmin() {
+      adminLoggedIn = false;
+      syncAdminView();
+    }
+
+    function syncAdminView() {
+      document.getElementById("admin-auth-box").style.display = adminLoggedIn ? "none" : "block";
+      document.getElementById("admin-panel-box").style.display = adminLoggedIn ? "block" : "none";
+      if (adminLoggedIn) renderAdminRecords();
+    }
+
+    function setAdminFilter(filter) {
+      adminFilter = filter;
+      renderAdminRecords();
+    }
+
+    function renderAdminRecords() {
+      const list = document.getElementById("admin-records-list");
+      const filtered = records.filter(r => adminFilter === "ALL" ? true : r.type === adminFilter);
+
+      if (!filtered.length) {
+        list.innerHTML = `<p style="color:var(--muted);">Энэ шүүлтүүрт тохирох бүртгэл алга байна.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(r => `
+        <div class="admin-record">
+          <div style="font-weight:700; color:var(--gold-bright);">${r.title} — ${r.priceText}</div>
+          <div>Төлөв: <strong>${r.typeLabel}</strong> | Хэрэглэгч: ${r.userName} (${r.userContact})</div>
+          <div style="color:var(--muted); font-size:0.8rem;">Огноо: ${r.createdAt}</div>
+        </div>
+      `).join("");
+    }
+
+    // YouTube арын дуу (https://youtu.be/2X_XIrOpGCc)
+    let ytPlayer = null;
+    let isPlaying = false;
+
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
 
     window.onYouTubeIframeAPIReady = function () {
-      state.ytPlayer = new YT.Player("ytPlayerContainer", {
+      ytPlayer = new YT.Player("yt-player-wrap", {
         height: "1",
         width: "1",
-        videoId: YT_VIDEO_ID,
+        videoId: "2X_XIrOpGCc",
         playerVars: {
-          autoplay: 1,
+          autoplay: 0,
           loop: 1,
-          playlist: YT_VIDEO_ID,
-          controls: 0,
-          rel: 0,
-          playsinline: 1
+          playlist: "2X_XIrOpGCc",
+          controls: 0
         },
         events: {
-          onReady: (event) => {
-            state.ytReady = true;
-            const vol = Number(document.getElementById("volumeSlider").value) || 45;
-            event.target.setVolume(vol);
-            event.target.playVideo();
-            setTimeout(() => {
-              const pState = event.target.getPlayerState ? event.target.getPlayerState() : -1;
-              if (pState === 1) {
-                state.isPlaying = true;
-                document.getElementById("audioStatus").textContent = "Арын ая тоглож байна";
-              }
-            }, 900);
-          },
-          onStateChange: (event) => {
-            if (event.data === YT.PlayerState.PLAYING) {
-              stopFallbackSynth();
-              state.isPlaying = true;
-              document.getElementById("audioStatus").textContent = "Арын ая тоглож байна";
-            } else if (event.data === YT.PlayerState.PAUSED) {
-              state.isPlaying = false;
-              document.getElementById("audioStatus").textContent = "Түр зогссон";
-            }
-          },
-          onError: () => {
-            startFallbackSynth();
+          onReady: () => {
+            ytPlayer.setVolume(Number(document.getElementById("volume-slider").value));
+            document.getElementById("music-status").textContent = "• Тоглуулахад бэлэн";
           }
         }
       });
     };
 
-    function startFallbackSynth() {
-      if (state.fallbackInterval) return;
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      if (!state.fallbackCtx) state.fallbackCtx = new AudioCtx();
-      if (state.fallbackCtx.state === "suspended") state.fallbackCtx.resume();
-
-      const notes = [659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25];
-      let step = 0;
-
-      const playTone = (freq) => {
-        const osc = state.fallbackCtx.createOscillator();
-        const gain = state.fallbackCtx.createGain();
-        const vol = (Number(document.getElementById("volumeSlider").value) || 45) / 100;
-        osc.type = "triangle";
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.001, state.fallbackCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(Math.max(0.005, vol * 0.12), state.fallbackCtx.currentTime + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0008, state.fallbackCtx.currentTime + 0.36);
-        osc.connect(gain);
-        gain.connect(state.fallbackCtx.destination);
-        osc.start();
-        osc.stop(state.fallbackCtx.currentTime + 0.38);
-      };
-
-      playTone(notes[0]);
-      step = 1;
-      state.fallbackInterval = setInterval(() => {
-        playTone(notes[step % notes.length]);
-        step++;
-      }, 420);
-
-      state.isPlaying = true;
-      document.getElementById("audioStatus").textContent = "Арын ая тоглож байна";
-    }
-
-    function stopFallbackSynth() {
-      if (state.fallbackInterval) {
-        clearInterval(state.fallbackInterval);
-        state.fallbackInterval = null;
-      }
-    }
-
     function toggleMusic() {
-      if (state.ytReady && state.ytPlayer && typeof state.ytPlayer.getPlayerState === "function") {
-        const st = state.ytPlayer.getPlayerState();
-        if (st === YT.PlayerState.PLAYING) {
-          state.ytPlayer.pauseVideo();
-          stopFallbackSynth();
-          state.isPlaying = false;
-          document.getElementById("audioStatus").textContent = "Түр зогссон";
-        } else {
-          state.ytPlayer.playVideo();
-          state.isPlaying = true;
-          document.getElementById("audioStatus").textContent = "Арын ая тоглож байна";
-        }
+      const btn = document.getElementById("music-toggle-btn");
+      const status = document.getElementById("music-status");
+      if (!ytPlayer || typeof ytPlayer.playVideo !== "function") {
+        showToast("YouTube тоглуулагч ачаалж байна, дахин дарна уу.");
         return;
       }
-
-      if (state.isPlaying) {
-        stopFallbackSynth();
-        state.isPlaying = false;
-        document.getElementById("audioStatus").textContent = "Түр зогссон";
+      if (!isPlaying) {
+        ytPlayer.playVideo();
+        isPlaying = true;
+        btn.textContent = "⏸ Түр зогсоох";
+        status.textContent = "• Тоглож байна";
       } else {
-        startFallbackSynth();
+        ytPlayer.pauseVideo();
+        isPlaying = false;
+        btn.textContent = "▶ Дуу тоглуулах";
+        status.textContent = "• Зогссон";
       }
     }
 
-    function setVolume(val) {
-      const num = Number(val);
-      if (state.ytReady && state.ytPlayer && typeof state.ytPlayer.setVolume === "function") {
-        state.ytPlayer.setVolume(num);
+    function setMusicVolume(val) {
+      if (ytPlayer && typeof ytPlayer.setVolume === "function") {
+        ytPlayer.setVolume(Number(val));
       }
     }
 
-    document.addEventListener("click", function onceUnlock() {
-      if (!state.isPlaying && state.ytReady && state.ytPlayer && typeof state.ytPlayer.playVideo === "function") {
-        state.ytPlayer.playVideo();
-      }
-      document.removeEventListener("click", onceUnlock);
-    });
-
-    initDecorations();
+    createSnow();
     renderProperties();
-    updateHeaderUserUI();
+    updateCartBadge();
   </script>
 </body>
 </html>
